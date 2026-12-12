@@ -1,0 +1,6 @@
+{
+  "name": "Nissan Venezuela — Gama 2026",
+  "description": "Portal comercial de la gama Nissan 2026 en Venezuela: catálogo interactivo de sedanes, deportivos, SUVs, pickups y eléctricos, comparador técnico, simulador CrediNissan y cotización directa.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
