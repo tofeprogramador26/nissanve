@@ -12,9 +12,27 @@ interface VehicleVisualProps {
   preloadAllSwatches?: boolean;
 }
 
+export function getNativeAspectClass(modelId: string): string {
+  if (modelId === 'frontier-2026' || modelId === 'rogue-2026' || modelId === 'leaf-2026') {
+    return 'aspect-[16/9]';
+  }
+  if (modelId === 'versa-2026') return 'aspect-[3/2]';
+  return 'aspect-[4/3]';
+}
+
+export function getCardAspectClass(modelId: string): string {
+  if (modelId === 'frontier-2026' || modelId === 'rogue-2026' || modelId === 'leaf-2026') {
+    return 'aspect-[16/9] sm:aspect-[4/3]';
+  }
+  if (modelId === 'versa-2026') return 'aspect-[3/2] sm:aspect-[4/3]';
+  return 'aspect-[4/3]';
+}
+
 function getFocalClass(modelId: string): string {
-  if (modelId === 'frontier-2026') return 'object-[72%_center]';
-  if (modelId === 'rogue-2026' || modelId === 'leaf-2026') return 'object-[68%_center]';
+  if (modelId === 'frontier-2026') return 'object-center sm:object-[72%_center]';
+  if (modelId === 'rogue-2026' || modelId === 'leaf-2026') {
+    return 'object-center sm:object-[68%_center]';
+  }
   return 'object-center';
 }
 

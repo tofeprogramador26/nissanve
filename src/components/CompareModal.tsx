@@ -31,20 +31,20 @@ export function CompareModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 bg-black/72 backdrop-blur-sm flex items-center justify-center p-4"
+      className="fixed inset-0 z-50 bg-black/72 backdrop-blur-sm flex items-center justify-center p-2.5 sm:p-4"
       role="dialog"
       aria-modal="true"
       aria-labelledby="compare-modal-title"
       onClick={onClose}
     >
       <div
-        className="bg-white rounded-md max-w-5xl w-full max-h-[90vh] overflow-hidden shadow-2xl border border-[#E2E5EA] flex flex-col"
+        className="bg-white rounded-md max-w-5xl w-full max-h-[92vh] sm:max-h-[90vh] overflow-hidden shadow-2xl border border-[#E2E5EA] flex flex-col"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="px-6 py-4 bg-[#121417] text-white flex items-center justify-between gap-4">
+        <div className="px-4 py-3 sm:px-6 sm:py-4 bg-[#121417] text-white flex items-center justify-between gap-3 sm:gap-4">
           <div>
             <p className="text-xs font-semibold text-[#F43F5E]">Comparativa técnica 2026</p>
-            <h2 id="compare-modal-title" className="text-lg font-extrabold mt-0.5">
+            <h2 id="compare-modal-title" className="text-base sm:text-lg font-extrabold mt-0.5">
               Comparar modelos Nissan lado a lado
             </h2>
           </div>
@@ -52,13 +52,13 @@ export function CompareModal({
             type="button"
             onClick={onClose}
             aria-label="Cerrar comparador"
-            className="w-10 h-10 rounded-md bg-white/10 hover:bg-[#C3002F] text-white flex items-center justify-center transition-colors"
+            className="w-10 h-10 rounded-md bg-white/10 hover:bg-[#C3002F] text-white flex items-center justify-center transition-colors shrink-0"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
-        <div className="p-6 overflow-auto">
+        <div className="p-4 sm:p-6 overflow-auto">
           <div className="flex flex-wrap items-center justify-between gap-3 pb-5 mb-5 border-b border-[#ECEEF2] text-xs">
             <p className="text-[#555C68]">
               {isSuggested
@@ -85,7 +85,7 @@ export function CompareModal({
                   </th>
                   {selectedCars.map((car, slotIdx) => (
                     <th key={`${car.id}-${slotIdx}`} className="py-3 px-3 align-top w-1/3">
-                      <div className="aspect-[4/3] rounded-md overflow-hidden border border-[#E2E5EA] mb-3">
+                      <div className="aspect-[16/10] sm:aspect-[4/3] rounded-md overflow-hidden border border-[#E2E5EA] mb-3">
                         <VehicleVisual
                           model={car}
                           className="w-full h-full"

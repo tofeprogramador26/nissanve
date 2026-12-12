@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Check, Plus, X } from 'lucide-react';
 import type { NissanModel } from '../data/nissanData';
-import { VehicleVisual } from './VehicleVisual';
+import { VehicleVisual, getNativeAspectClass } from './VehicleVisual';
 
 interface SpecModalProps {
   model: NissanModel | null;
@@ -32,18 +32,18 @@ export function SpecModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 bg-black/72 backdrop-blur-sm flex items-center justify-center p-4"
+      className="fixed inset-0 z-50 bg-black/72 backdrop-blur-sm flex items-center justify-center p-2.5 sm:p-4"
       role="dialog"
       aria-modal="true"
       aria-labelledby="spec-modal-title"
       onClick={onClose}
     >
       <div
-        className="bg-white rounded-md max-w-4xl w-full max-h-[90vh] overflow-hidden shadow-2xl border border-[#E2E5EA] flex flex-col"
+        className="bg-white rounded-md max-w-4xl w-full max-h-[92vh] sm:max-h-[90vh] overflow-hidden shadow-2xl border border-[#E2E5EA] flex flex-col"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="px-6 py-4 bg-[#121417] text-white flex items-center justify-between gap-4 border-b border-white/10">
+        <div className="px-4 py-3 sm:px-6 sm:py-4 bg-[#121417] text-white flex items-center justify-between gap-3 sm:gap-4 border-b border-white/10">
           <div className="min-w-0">
             <p className="text-xs text-[#C2C8D2] truncate">
               <span className="font-mono tabular-nums text-[#F43F5E] font-semibold">
@@ -74,11 +74,11 @@ export function SpecModal({
         </div>
 
         {/* Scrollable Content */}
-        <div className="p-6 sm:p-8 overflow-y-auto space-y-8">
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
+        <div className="p-4 sm:p-8 overflow-y-auto space-y-6 sm:space-y-8">
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-5 sm:gap-6 items-start">
             {/* Visual Container */}
             <div className="md:col-span-7 space-y-3">
-              <div className="aspect-[4/3] rounded-md overflow-hidden border border-[#E2E5EA]">
+              <div className={`${getNativeAspectClass(model.id)} rounded-md overflow-hidden border border-[#E2E5EA]`}>
                 <VehicleVisual
                   model={model}
                   activeSwatch={activeSwatch}
@@ -100,7 +100,7 @@ export function SpecModal({
                     aria-label={`Color ${swatch.name}`}
                     aria-pressed={idx === swatchIndex}
                     onClick={() => setSwatchIndex(idx)}
-                    className={`w-5 h-5 rounded-full border transition-transform ${
+                    className={`w-6 h-6 sm:w-5 sm:h-5 rounded-full border transition-transform ${
                       idx === swatchIndex
                         ? 'border-[#121417] ring-2 ring-[#121417] ring-offset-1 scale-105'
                         : 'border-black/25 hover:scale-105'
@@ -206,7 +206,7 @@ export function SpecModal({
         </div>
 
         {/* Sticky Footer */}
-        <div className="px-6 py-4 bg-[#F8F9FA] border-t border-[#E2E5EA] flex flex-wrap items-center justify-between gap-3">
+        <div className="px-4 py-3 sm:px-6 sm:py-4 bg-[#F8F9FA] border-t border-[#E2E5EA] flex flex-wrap items-center justify-between gap-3">
           <p className="text-[11px] text-[#6B7280]">
             * Datos referenciales sujetos a versión disponible en concesionario.
           </p>

@@ -5,7 +5,7 @@ import {
   type NissanModel,
   type SegmentKey,
 } from '../data/nissanData';
-import { VehicleVisual } from './VehicleVisual';
+import { VehicleVisual, getCardAspectClass } from './VehicleVisual';
 
 interface CatalogSectionProps {
   models: NissanModel[];
@@ -147,12 +147,12 @@ export function CatalogSection({
                   key={car.id}
                   className="group bg-white border border-[#E2E5EA] hover:border-[#121417]/40 rounded-md overflow-hidden flex flex-col transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md"
                 >
-                  {/* Visual Media Slot (4:3 uniform aspect ratio) */}
+                  {/* Visual Media Slot: native uncropped ratio on mobile, uniform 4:3 on multi-column sm+ */}
                   <button
                     type="button"
                     onClick={() => onOpenSpec(car, swatchIdx)}
                     aria-label={`Ver ficha técnica de ${car.name} ${car.year}`}
-                    className="block w-full aspect-[4/3] text-left relative border-b border-[#ECEEF2] focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-[#C3002F]"
+                    className={`block w-full ${getCardAspectClass(car.id)} text-left relative border-b border-[#ECEEF2] focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-[#C3002F]`}
                   >
                     <VehicleVisual
                       model={car}
@@ -167,7 +167,7 @@ export function CatalogSection({
                   </button>
 
                   {/* Card Body — Identical Field Order & Aligned Baselines */}
-                  <div className="p-6 flex-1 flex flex-col">
+                  <div className="p-4 sm:p-6 flex-1 flex flex-col">
                     {/* Unboxed Metadata Line + Compare Action */}
                     <div className="flex items-center justify-between gap-2 text-xs">
                       <p className="text-[#555C68] font-medium truncate">
@@ -237,7 +237,7 @@ export function CatalogSection({
                               onClick={() =>
                                 setSelectedSwatches((prev) => ({ ...prev, [car.id]: idx }))
                               }
-                              className={`w-4 h-4 rounded-full border transition-transform ${
+                              className={`w-5 h-5 sm:w-4 sm:h-4 rounded-full border transition-transform ${
                                 idx === swatchIdx
                                   ? 'border-[#121417] scale-110 ring-1 ring-[#121417] ring-offset-1'
                                   : 'border-black/20 hover:scale-105'
